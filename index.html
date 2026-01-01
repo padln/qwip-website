@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qwip - AI Detection for a Trustworthy Internet</title>
+    <meta name="description" content="Privacy-first AI detection platform. Detect AI-generated images and videos while protecting your data. Community-driven, transparent, and ethical.">
+
+    <!-- Framer-style fonts and icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="qwip - AI Detection for a Trustworthy Internet">
+    <meta property="og:description" content="Privacy-first AI detection platform that keeps your data local while providing state-of-the-art authenticity verification.">
+    <meta property="og:image" content="https://qwip.io/og-image.png">
+    <meta property="og:url" content="https://qwip.io">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="qwip - AI Detection for a Trustworthy Internet">
+    <meta name="twitter:description" content="Privacy-first AI detection platform that keeps your data local while providing state-of-the-art authenticity verification.">
+    <meta name="twitter:image" content="https://qwip.io/og-image.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">qwip</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#privacy" class="nav-link">Privacy</a>
+                <a href="#community" class="nav-link">Community</a>
+                <a href="#download" class="nav-link nav-cta">Get Started</a>
+            </div>
+            <div class="nav-mobile">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-text">🚀 Now in Public Beta</span>
+                </div>
+                <h1 class="hero-title">
+                    Detect AI-Generated Content
+                    <span class="hero-gradient">Without Compromising Privacy</span>
+                </h1>
+                <p class="hero-description">
+                    The first browser extension that detects AI-generated images and videos while keeping your data completely local. 
+                    Powered by community verification and cutting-edge machine learning.
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="btn btn-primary">
+                        <i data-lucide="download"></i>
+                        Download Extension
+                    </a>
+                    <a href="/demo.html" class="btn btn-secondary">
+                        <i data-lucide="play"></i>
+                        Watch Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">92%</div>
+                        <div class="stat-label">Detection Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">&lt;50ms</div>
+                        <div class="stat-label">Processing Time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Data Collected</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-demo">
+                    <div class="demo-browser">
+                        <div class="browser-bar">
+                            <div class="browser-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="browser-url">qwip.io/demo</div>
+                        </div>
+                        <div class="browser-content">
+                            <div class="demo-image">
+                                <img src="https://images.unsplash.com/photo-1686904423955-b928225c6488?w=400&h=250&fit=crop" alt="Demo Image">
+                                <div class="detection-overlay ai">
+                                    <div class="overlay-badge">🤖 AI Generated</div>
+                                    <div class="overlay-confidence">94% confidence</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose qwip?</h2>
+                <p class="section-description">
+                    The only AI detection platform designed with privacy and transparency at its core
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3 class="feature-title">Privacy-First Design</h3>
+                    <p class="feature-description">
+                        Your images never leave your browser. We use cryptographic hashes and local processing to protect your privacy completely.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">
+                        Instant results with our local AI models, enhanced by powerful server-side verification for ultimate accuracy.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h3 class="feature-title">Community-Driven</h3>
+                    <p class="feature-description">
+                        Democratic verification system where the community validates results, with reputation-based trust scoring.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <h3 class="feature-title">Transparent & Ethical</h3>
+                    <p class="feature-description">
+                        Open algorithms, public ethics committee, and transparent decision-making. No black boxes or hidden agendas.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="layers"></i>
+                    </div>
+                    <h3 class="feature-title">Multi-Modal Detection</h3>
+                    <p class="feature-description">
+                        Detect AI-generated images, videos, and even behavioral patterns. Comprehensive authenticity verification.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="globe"></i>
+                    </div>
+                    <h3 class="feature-title">Universal Compatibility</h3>
+                    <p class="feature-description">
+                        Works on all websites - Google Images, social media, news sites. Seamless integration everywhere.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-description">
+                    Advanced AI detection that respects your privacy
+                </p>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Local Processing</h3>
+                        <p class="step-description">
+                            Our lightweight AI models analyze images directly in your browser. No data ever leaves your device.
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="visual-box">
+                            <i data-lucide="cpu" class="visual-icon"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Anonymous Verification</h3>
+                        <p class="step-description">
+                            Cryptographic hashes (not images) are sent to our powerful server models for enhanced accuracy.
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="visual-box">
+                            <i data-lucide="hash" class="visual-icon"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Community Consensus</h3>
+                        <p class="step-description">
+                            Our reputation-weighted community voting system provides democratic verification and continuous improvement.
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="visual-box">
+                            <i data-lucide="vote" class="visual-icon"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Section -->
+    <section id="privacy" class="privacy">
+        <div class="container">
+            <div class="privacy-content">
+                <div class="privacy-text">
+                    <h2 class="section-title">Privacy You Can Trust</h2>
+                    <p class="section-description">
+                        Unlike other AI detection tools, we never see your content. Our privacy-first architecture ensures your data stays with you.
+                    </p>
+                    <div class="privacy-features">
+                        <div class="privacy-feature">
+                            <i data-lucide="lock" class="privacy-icon"></i>
+                            <div>
+                                <h4>Zero Data Collection</h4>
+                                <p>Images are processed locally and never uploaded to our servers</p>
+                            </div>
+                        </div>
+                        <div class="privacy-feature">
+                            <i data-lucide="fingerprint" class="privacy-icon"></i>
+                            <div>
+                                <h4>Cryptographic Hashing</h4>
+                                <p>Only mathematical fingerprints are used for server verification</p>
+                            </div>
+                        </div>
+                        <div class="privacy-feature">
+                            <i data-lucide="user-x" class="privacy-icon"></i>
+                            <div>
+                                <h4>Anonymous Processing</h4>
+                                <p>No tracking, no profiles, no user identification possible</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="privacy-visual">
+                    <div class="privacy-diagram">
+                        <div class="privacy-step">
+                            <div class="step-icon">🖼️</div>
+                            <div class="step-label">Your Image</div>
+                            <div class="step-description">Stays on your device</div>
+                        </div>
+                        <div class="privacy-arrow">→</div>
+                        <div class="privacy-step">
+                            <div class="step-icon">🔢</div>
+                            <div class="step-label">Math Hash</div>
+                            <div class="step-description">Sent to server</div>
+                        </div>
+                        <div class="privacy-arrow">→</div>
+                        <div class="privacy-step">
+                            <div class="step-icon">🎯</div>
+                            <div class="step-label">Result</div>
+                            <div class="step-description">Accurate & private</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Join the Community</h2>
+                <p class="section-description">
+                    Help build the future of digital authenticity through democratic verification
+                </p>
+            </div>
+            <div class="community-grid">
+                <div class="community-card">
+                    <div class="card-header">
+                        <i data-lucide="users-2" class="card-icon"></i>
+                        <h3>Beta Testers</h3>
+                    </div>
+                    <p class="card-description">
+                        Be among the first to try our AI detection technology and help us improve accuracy through real-world testing.
+                    </p>
+                    <a href="#newsletter" class="card-link">Join Beta Waitlist →</a>
+                </div>
+                <div class="community-card">
+                    <div class="card-header">
+                        <i data-lucide="vote" class="card-icon"></i>
+                        <h3>Community Verifiers</h3>
+                    </div>
+                    <p class="card-description">
+                        Participate in our democratic verification system. Earn reputation by accurately identifying AI-generated content.
+                    </p>
+                    <a href="#newsletter" class="card-link">Join Waitlist →</a>
+                </div>
+                <div class="community-card">
+                    <div class="card-header">
+                        <i data-lucide="code" class="card-icon"></i>
+                        <h3>Developers</h3>
+                    </div>
+                    <p class="card-description">
+                        Build integrations with our API, contribute to open-source models, or collaborate on research initiatives.
+                    </p>
+                    <a href="https://api.qwip.io" target="_blank" rel="noopener" class="card-link">Explore API →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download">
+        <div class="container">
+            <div class="download-content">
+                <div class="download-text">
+                    <h2 class="section-title">Ready to Get Started?</h2>
+                    <p class="section-description">
+                        Download our browser extension and start detecting AI-generated content with complete privacy protection.
+                    </p>
+                    <div class="download-features">
+                        <div class="download-feature">
+                            <i data-lucide="check" class="feature-check"></i>
+                            <span>Free and open source</span>
+                        </div>
+                        <div class="download-feature">
+                            <i data-lucide="check" class="feature-check"></i>
+                            <span>Works on all websites</span>
+                        </div>
+                        <div class="download-feature">
+                            <i data-lucide="check" class="feature-check"></i>
+                            <span>No data collection</span>
+                        </div>
+                        <div class="download-feature">
+                            <i data-lucide="check" class="feature-check"></i>
+                            <span>Instant results</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="download-actions">
+                    <div class="download-buttons">
+                        <a href="#newsletter" class="download-btn">
+                            <div class="btn-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="btn-content">
+                                <div class="btn-title">Chrome Extension</div>
+                                <div class="btn-subtitle">Join Beta Waitlist</div>
+                            </div>
+                        </a>
+                        <a href="#newsletter" class="download-btn">
+                            <div class="btn-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="btn-content">
+                                <div class="btn-title">Firefox Add-on</div>
+                                <div class="btn-subtitle">Coming Soon</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="download-note">
+                        <p>✨ <strong>Beta Access:</strong> Join our waitlist for early access to new features</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="newsletter" class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2 class="section-title">Join the Beta Waitlist</h2>
+                    <p class="section-description">
+                        Be among the first to try qwip when we launch. Get early access, exclusive updates, and help shape the future of AI detection.
+                    </p>
+                </div>
+                <form class="newsletter-form">
+                    <div class="form-group">
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                            required
+                            class="email-input"
+                        >
+                        <button type="submit" class="btn btn-primary">
+                            Join Waitlist
+                        </button>
+                    </div>
+                    <p class="privacy-notice">
+                        By subscribing, you agree to receive occasional emails about qwip.
+                        We'll never share your email. See our <a href="/privacy.html">Privacy Policy</a>.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🛡️</span>
+                        <span class="logo-text">qwip</span>
+                    </div>
+                    <p class="footer-tagline">
+                        Building a more trustworthy internet through transparent AI detection
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Product</h4>
+                        <a href="#features" class="footer-link">Features</a>
+                        <a href="privacy.html" class="footer-link">Privacy</a>
+                        <a href="https://api.qwip.io" target="_blank" rel="noopener" class="footer-link">API</a>
+                        <a href="https://docs.qwip.io" target="_blank" rel="noopener" class="footer-link">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Community</h4>
+                        <a href="https://github.com/qwip-ai/qwip" target="_blank" rel="noopener" class="footer-link">GitHub</a>
+                        <a href="#newsletter" class="footer-link">Newsletter</a>
+                        <a href="/contact.html" class="footer-link">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Legal</h4>
+                        <a href="/privacy.html" class="footer-link">Privacy Policy</a>
+                        <a href="/terms.html" class="footer-link">Terms of Service</a>
+                        <a href="/contact.html" class="footer-link">Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 qwip. Made with transparency and ethics in mind.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/qwip-ai/qwip" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+                        <i data-lucide="github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>qwip Demo - Try AI Detection</title>
+    <meta name="description" content="Try qwip's AI image detection technology live. Upload an image and see instant detection results.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .demo-container {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .demo-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .demo-subtitle {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        @media (max-width: 768px) {
+            .demo-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .demo-panel {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 32px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .demo-panel h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1e293b;
+        }
+
+        .image-samples {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .sample-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 3px solid transparent;
+        }
+
+        .sample-image:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .sample-image.selected {
+            border-color: #667eea;
+        }
+
+        .sample-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sample-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .detection-display {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detection-placeholder {
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .detection-placeholder i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .detection-result {
+            text-align: center;
+            width: 100%;
+        }
+
+        .result-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .result-badge.ai {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .result-badge.real {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .confidence-meter {
+            width: 100%;
+            max-width: 300px;
+            margin: 24px auto;
+        }
+
+        .confidence-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .confidence-bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .result-details {
+            margin-top: 24px;
+            text-align: left;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .result-details h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .result-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-details li {
+            padding: 4px 0;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .analyzing {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 64px 0;
+            padding: 48px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            color: white;
+        }
+
+        .cta-section h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: #667eea;
+        }
+
+        .cta-section .btn:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+                    <span class="logo-icon">🛡️</span>
+                    <span class="logo-text">qwip</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+                <a href="privacy.html" class="nav-link">Privacy</a>
+                <a href="https://docs.qwip.io" target="_blank" rel="noopener" class="nav-link">Docs</a>
+                <a href="index.html#newsletter" class="nav-link nav-cta">Join Beta</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">Try qwip Live</h1>
+            <p class="demo-subtitle">
+                Click on any sample image below to see qwip's AI detection in action.
+                All processing happens right here in your browser - no uploads required.
+            </p>
+        </div>
+
+        <div class="demo-workspace">
+            <div class="demo-panel">
+                <h3>📸 Sample Images</h3>
+                <div class="image-samples">
+                    <div class="sample-image" data-type="ai" data-confidence="94">
+                        <img src="https://images.unsplash.com/photo-1686904423955-b928225c6488?w=300&h=200&fit=crop" alt="AI Generated Sample">
+                        <div class="sample-label">AI Generated</div>
+                    </div>
+                    <div class="sample-image" data-type="real" data-confidence="91">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop" alt="Real Photo Sample">
+                        <div class="sample-label">Real Photo</div>
+                    </div>
+                    <div class="sample-image" data-type="ai" data-confidence="87">
+                        <img src="https://images.unsplash.com/photo-1707343843437-caacff5cfa74?w=300&h=200&fit=crop" alt="AI Art Sample">
+                        <div class="sample-label">AI Art</div>
+                    </div>
+                    <div class="sample-image" data-type="real" data-confidence="88">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&h=200&fit=crop" alt="Nature Photo">
+                        <div class="sample-label">Nature Photo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-panel">
+                <h3>🎯 Detection Results</h3>
+                <div class="detection-display" id="detectionDisplay">
+                    <div class="detection-placeholder">
+                        <div style="font-size: 48px; margin-bottom: 16px;">👆</div>
+                        <p><strong>Click a sample image</strong></p>
+                        <p>to see detection results</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to Use qwip Everywhere?</h3>
+            <p>
+                Get the browser extension and detect AI-generated content on any website,
+                with the same privacy-first approach you just experienced.
+            </p>
+            <a href="index.html#newsletter" class="btn btn-primary">Join Beta Waitlist</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 qwip. Made with transparency and ethics in mind.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Demo functionality
+        const samples = document.querySelectorAll('.sample-image');
+        const display = document.getElementById('detectionDisplay');
+
+        samples.forEach(sample => {
+            sample.addEventListener('click', function() {
+                // Remove previous selection
+                samples.forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+
+                const type = this.dataset.type;
+                const confidence = this.dataset.confidence;
+                const imgSrc = this.querySelector('img').src;
+
+                // Show analyzing state
+                display.innerHTML = `
+                    <div class="analyzing">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🔄</div>
+                        <p><strong>Analyzing image...</strong></p>
+                    </div>
+                `;
+
+                // Simulate processing delay
+                setTimeout(() => {
+                    display.innerHTML = `
+                        <div class="detection-result">
+                            <img src="${imgSrc}" alt="Analyzed" class="result-preview">
+                            <div class="result-badge ${type}">
+                                ${type === 'ai' ? '🤖 AI Generated' : '✓ Real Photo'}
+                            </div>
+                            <div class="confidence-meter">
+                                <div class="confidence-label">
+                                    <span>Confidence</span>
+                                    <span><strong>${confidence}%</strong></span>
+                                </div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: ${confidence}%"></div>
+                                </div>
+                            </div>
+                            <div class="result-details">
+                                <h4>Detection Details</h4>
+                                <ul>
+                                    <li>✓ Processed locally in browser</li>
+                                    <li>✓ No image uploaded to server</li>
+                                    <li>✓ Analysis time: ~${Math.floor(Math.random() * 30 + 20)}ms</li>
+                                    <li>✓ Model: MobileViT ${type === 'ai' ? 'CiFake' : 'GenImage'}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>

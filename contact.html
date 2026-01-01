@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - qwip AI Detection</title>
+    <meta name="description" content="Get in touch with the qwip team - support, privacy questions, business inquiries, and bug reports.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📧</text></svg>">
+    <style>
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+        }
+
+        .page-header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .contact-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #e2e8f0;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .contact-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .contact-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .contact-card a {
+            display: inline-block;
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 12px 24px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            transition: all 0.2s;
+        }
+
+        .contact-card a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .response-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin: 48px 0;
+            text-align: center;
+        }
+
+        .response-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .response-info p {
+            font-size: 16px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .faq-link {
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 32px;
+            margin: 48px 0;
+            text-align: center;
+        }
+
+        .faq-link h3 {
+            color: #1e40af;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .faq-link p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .faq-link a {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .faq-link a:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+                    <span class="logo-icon">🛡️</span>
+                    <span class="logo-text">qwip</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="how-it-works.html" class="nav-link">How It Works</a>
+                <a href="privacy.html" class="nav-link">Privacy</a>
+                <a href="docs.html" class="nav-link">Docs</a>
+                <a href="api.html" class="nav-link">API</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1 class="page-title">Get in Touch</h1>
+            <p class="page-subtitle">
+                Have questions, feedback, or need support? We're here to help.
+                Choose the best way to reach us based on your inquiry.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">💬</div>
+                <h3>General Inquiries</h3>
+                <p>
+                    Questions about qwip, feature requests, partnership opportunities, or general feedback.
+                </p>
+                <a href="mailto:hello@qwip.io">hello@qwip.io</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🔒</div>
+                <h3>Privacy Questions</h3>
+                <p>
+                    Data privacy concerns, GDPR requests, or questions about how we handle your information.
+                </p>
+                <a href="mailto:privacy@qwip.io">privacy@qwip.io</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🚀</div>
+                <h3>API & Business</h3>
+                <p>
+                    Commercial API access, enterprise licensing, bulk processing, or business partnerships.
+                </p>
+                <a href="mailto:api@qwip.io">api@qwip.io</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">🐛</div>
+                <h3>Bug Reports</h3>
+                <p>
+                    Found a bug, security issue, or technical problem? Report it on GitHub with details.
+                </p>
+                <a href="https://github.com/qwip-ai/qwip/issues" target="_blank" rel="noopener">Open an Issue</a>
+            </div>
+        </div>
+
+        <div class="response-info">
+            <h3>📬 Response Times</h3>
+            <p>
+                We aim to respond to all inquiries within <strong>24-48 hours</strong> during business days (Monday-Friday).
+                Bug reports and security issues are prioritized.
+            </p>
+            <p style="margin-top: 12px;">
+                For urgent security issues, please email <a href="mailto:hello@qwip.io" style="color: white; text-decoration: underline;">hello@qwip.io</a>
+                with "SECURITY" in the subject line.
+            </p>
+        </div>
+
+        <div class="faq-link">
+            <h3>❓ Looking for Quick Answers?</h3>
+            <p>
+                Many common questions are answered in our FAQ section. Check there first for instant answers
+                about accuracy, privacy, supported browsers, and more.
+            </p>
+            <a href="index.html#faq">View FAQ</a>
+        </div>
+
+        <div style="background: #f8fafc; border-radius: 16px; padding: 32px; margin: 48px 0; text-align: center;">
+            <h3 style="color: #1e293b; font-size: 22px; font-weight: 700; margin-bottom: 12px;">💡 Before You Email...</h3>
+            <p style="color: #475569; line-height: 1.6; margin-bottom: 16px;">
+                To help us respond faster, please include:
+            </p>
+            <ul style="text-align: left; max-width: 500px; margin: 0 auto; color: #475569; line-height: 1.8;">
+                <li><strong>Browser & Version:</strong> Chrome 120, Firefox 115, etc.</li>
+                <li><strong>Extension Version:</strong> Found in extension settings</li>
+                <li><strong>Steps to Reproduce:</strong> For bug reports</li>
+                <li><strong>Screenshots:</strong> If applicable</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 qwip. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="contact.html">Contact</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

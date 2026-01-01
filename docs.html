@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Qwip AI Detection</title>
+    <meta name="description" content="Transparent documentation for Qwip's AI detection technology - what's implemented and what's planned.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <style>
+        .docs-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+        }
+
+        .docs-header {
+            margin-bottom: 48px;
+        }
+
+        .docs-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .docs-subtitle {
+            font-size: 20px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .status-implemented {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-planned {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-beta {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .docs-section {
+            margin: 48px 0;
+            padding: 32px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border-left: 4px solid #667eea;
+        }
+
+        .docs-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1e293b;
+        }
+
+        .docs-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            color: #334155;
+        }
+
+        .docs-section p {
+            color: #475569;
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+
+        .docs-section ul, .docs-section ol {
+            margin: 12px 0;
+            padding-left: 24px;
+        }
+
+        .docs-section li {
+            color: #475569;
+            line-height: 1.8;
+            margin: 8px 0;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list strong {
+            color: #1e293b;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #e11d48;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .warning-box strong {
+            color: #991b1b;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #3b82f6;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .info-box strong {
+            color: #1e40af;
+        }
+
+        .toc {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .toc h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1e293b;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+                    <span class="logo-icon">🛡️</span>
+                    <span class="logo-text">Qwip</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="how-it-works.html" class="nav-link">How It Works</a>
+                <a href="privacy.html" class="nav-link">Privacy</a>
+                <a href="docs.html" class="nav-link">Docs</a>
+                <a href="api.html" class="nav-link">API</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="docs-container">
+        <div class="docs-header">
+            <h1 class="docs-title">Documentation</h1>
+            <p class="docs-subtitle">
+                Comprehensive, transparent documentation for Qwip v1.0.0 - clearly separating what's implemented from what's planned.
+            </p>
+        </div>
+
+        <div class="warning-box">
+            <strong>Important:</strong> This documentation is fully transparent about our current capabilities. Features marked with ✅ are <strong>implemented and working</strong>. Features marked with 📋 are <strong>planned for future releases</strong>. We believe in honesty over hype.
+        </div>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#status">Current Status (v1.0.0)</a></li>
+                <li><a href="#implemented">What's Actually Working</a></li>
+                <li><a href="#planned">What's Planned</a></li>
+                <li><a href="#technical">Technical Details</a></li>
+                <li><a href="#limitations">Known Limitations</a></li>
+                <li><a href="#roadmap">Development Roadmap</a></li>
+            </ul>
+        </div>
+
+        <div id="status" class="docs-section">
+            <h2>Current Status (v1.0.0)</h2>
+            <span class="status-badge status-beta">🚀 Public Beta</span>
+
+            <p><strong>Last Updated:</strong> December 2025</p>
+            <p><strong>Release:</strong> v1.0.0 - Working Prototype</p>
+
+            <p>
+                Qwip v1.0.0 is a <strong>functional browser extension</strong> that successfully detects AI-generated images
+                in real-time using local machine learning models. All core privacy features are implemented and working.
+            </p>
+
+            <div class="info-box">
+                <strong>Production Ready:</strong> The extension works reliably on real websites (Google Images, Reddit, news sites, etc.)
+                and includes a production API server for community hash database queries.
+            </div>
+        </div>
+
+        <div id="implemented" class="docs-section">
+            <h2>✅ What's Actually Working</h2>
+
+            <h3>Browser Extension (Chrome)</h3>
+            <ul class="feature-list">
+                <li><strong>Real-time image detection</strong> on all websites</li>
+                <li><strong>Two ML models:</strong> CiFake (32×32) and GenImage (64×64) running in ONNX Runtime</li>
+                <li><strong>Visual indicators:</strong> Red borders for AI images, green checkmarks for real images</li>
+                <li><strong>Settings UI:</strong> Model selection, WebGPU acceleration, AI counter</li>
+                <li><strong>Intelligent filtering:</strong> Skips small images (<128px) and huge images (>4K)</li>
+                <li><strong>Performance optimizations:</strong> <50ms inference on average</li>
+            </ul>
+
+            <h3>Privacy & Security</h3>
+            <ul class="feature-list">
+                <li><strong>100% local processing:</strong> Images NEVER leave your browser</li>
+                <li><strong>No tracking:</strong> Zero cookies, no user IDs, no fingerprinting</li>
+                <li><strong>GDPR/CCPA compliant:</strong> By design</li>
+                <li><strong>Open source:</strong> Code available on GitHub for audit</li>
+            </ul>
+
+            <h3>Community Database (NEW in v1.0.0)</h3>
+            <ul class="feature-list">
+                <li><strong>Production API server:</strong> Deployed at api.qwip.io on Vercel</li>
+                <li><strong>Hash-based caching:</strong> 5 perceptual hashes + BLAKE3 content hash</li>
+                <li><strong>Community contributions:</strong> Users contribute detection results anonymously</li>
+                <li><strong>Vote aggregation:</strong> Weighted average of multiple analyses</li>
+                <li><strong>Privacy-preserving:</strong> Only mathematical hashes stored, never images</li>
+            </ul>
+
+            <h3>Bug Fixes (Latest)</h3>
+            <ul class="feature-list">
+                <li><strong>Race condition fixed:</strong> Prevents duplicate image processing</li>
+                <li><strong>Memory leaks fixed:</strong> Proper cleanup of DOM elements and blob URLs</li>
+                <li><strong>Logging cleaned up:</strong> Production-ready with minimal console output</li>
+                <li><strong>Error handling improved:</strong> Detailed error types for debugging</li>
+                <li><strong>Input validation:</strong> Cryptographic hash format verification</li>
+                <li><strong>Size limits:</strong> Max 4096px dimension to prevent crashes</li>
+            </ul>
+        </div>
+
+        <div id="planned" class="docs-section">
+            <h2>📋 What's Planned (Not Yet Built)</h2>
+
+            <p>
+                The following features are <strong>documented but not implemented</strong>. They represent our vision
+                for Qwip's future, but are not available in the current release:
+            </p>
+
+            <h3>Advanced Detection</h3>
+            <ul>
+                <li>Video and GIF detection</li>
+                <li>Behavioral pattern analysis</li>
+                <li>Multi-model ensemble voting</li>
+                <li>Specialized detectors (faces, diffusion artifacts, etc.)</li>
+                <li>Higher accuracy models (>95%)</li>
+            </ul>
+
+            <h3>Community Features</h3>
+            <ul>
+                <li>Public voting interface</li>
+                <li>Reputation system for contributors</li>
+                <li>Fraud detection and anti-gaming measures</li>
+                <li>Democratic consensus algorithms</li>
+                <li>Expert verification system</li>
+            </ul>
+
+            <h3>Platform Expansion</h3>
+            <ul>
+                <li>Firefox and Safari support</li>
+                <li>Mobile apps (iOS/Android)</li>
+                <li>Public business API</li>
+                <li>Embeddable web widgets</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>Transparency Note:</strong> Some website copy and documentation describe these planned features.
+                We're actively seeking funding to build them, but they do not exist yet. Always refer to this documentation
+                for accurate implementation status.
+            </div>
+        </div>
+
+        <div id="technical" class="docs-section">
+            <h2>Technical Details</h2>
+
+            <h3>Architecture</h3>
+            <p><strong>Browser Extension:</strong></p>
+            <ul>
+                <li>Manifest V3 (Chrome)</li>
+                <li>ONNX Runtime Web for ML inference</li>
+                <li>WebAssembly for perceptual hashing (pHash)</li>
+                <li>Optional WebGPU acceleration (Chrome 120+)</li>
+                <li>Vite build system</li>
+            </ul>
+
+            <p><strong>Server (api.qwip.io):</strong></p>
+            <ul>
+                <li>Vercel serverless functions</li>
+                <li>Vercel Postgres database</li>
+                <li>CORS-enabled public API</li>
+                <li>Rate limiting by IP</li>
+            </ul>
+
+            <h3>ML Models</h3>
+            <pre>
+CiFake Model:
+- Input: 32×32 RGB
+- Architecture: MobileViT
+- Parameters: ~1M
+- Training: CIFAKE dataset
+- Accuracy: ~85% (reported)
+
+GenImage Model:
+- Input: 64×64 RGB
+- Architecture: MobileViT
+- Parameters: ~5M
+- Training: GenImage dataset
+- Accuracy: ~88% (reported)</pre>
+
+            <h3>Hash System</h3>
+            <p>Five perceptual hashes computed for each image:</p>
+            <ul>
+                <li><code>mean</code> - Average hash (8×8 grid)</li>
+                <li><code>gradient</code> - Gradient-based hash</li>
+                <li><code>double_gradient</code> - Enhanced gradient hash</li>
+                <li><code>block</code> - Block-based hash</li>
+                <li><code>dct</code> - DCT (Discrete Cosine Transform) hash</li>
+            </ul>
+            <p>Plus BLAKE3 content hash (64-character hex) for exact deduplication.</p>
+
+            <h3>API Endpoints</h3>
+            <pre>
+POST /api/check
+{
+  "blake3Hash": "64-char-hex"
+}
+→ Returns cached detection result if available
+
+POST /api/contribute
+{
+  "blake3Hash": "64-char-hex",
+  "hashVector": { ... },
+  "likelyAI": boolean,
+  "confidence": 0.0-1.0,
+  "modelUsed": "cifake" | "genimage"
+}
+→ Contributes detection result to database</pre>
+
+            <p>See <a href="api.html">API Documentation</a> for full details.</p>
+        </div>
+
+        <div id="limitations" class="docs-section">
+            <h2>Known Limitations</h2>
+
+            <p>We believe in transparency about what our system <strong>cannot</strong> do:</p>
+
+            <h3>Accuracy Limitations</h3>
+            <ul>
+                <li><strong>False positives:</strong> Current models mark some real images as AI-generated</li>
+                <li><strong>Low input resolution:</strong> 32×32 and 64×64 lose fine details</li>
+                <li><strong>Limited training data:</strong> May not generalize to all AI generators</li>
+                <li><strong>No video support:</strong> Only static images in current version</li>
+            </ul>
+
+            <h3>Technical Constraints</h3>
+            <ul>
+                <li><strong>Chrome only:</strong> Firefox/Safari not yet supported</li>
+                <li><strong>CORS limitations:</strong> Some images can't be fetched</li>
+                <li><strong>Performance:</strong> Large batches may slow browser</li>
+                <li><strong>Storage:</strong> Local cache limited by browser quotas</li>
+            </ul>
+
+            <h3>Privacy Trade-offs</h3>
+            <ul>
+                <li><strong>Hash collisions:</strong> Theoretically possible (extremely rare)</li>
+                <li><strong>Timing attacks:</strong> Server response times could leak information</li>
+                <li><strong>No authentication:</strong> Anyone can query/contribute to database</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Improvement Plan:</strong> We're actively working on better models with higher accuracy and lower false positive rates.
+                See <a href="#roadmap">Roadmap</a> below.
+            </div>
+        </div>
+
+        <div id="roadmap" class="docs-section">
+            <h2>Development Roadmap</h2>
+
+            <h3>Phase 2: Model Improvements (Q1 2026)</h3>
+            <ul>
+                <li>Ensemble voting with multiple models</li>
+                <li>Configurable confidence thresholds</li>
+                <li>Research better open-source models</li>
+                <li>Reduce false positive rate by 50%</li>
+            </ul>
+
+            <h3>Phase 3: Community Platform (Q2 2026)</h3>
+            <ul>
+                <li>Public voting interface</li>
+                <li>Reputation system</li>
+                <li>Fraud detection mechanisms</li>
+                <li>Expert verification tiers</li>
+            </ul>
+
+            <h3>Phase 4: Platform Expansion (Q3 2026)</h3>
+            <ul>
+                <li>Firefox and Safari extensions</li>
+                <li>Mobile apps</li>
+                <li>Public business API</li>
+                <li>Video detection</li>
+            </ul>
+
+            <p><strong>Funding Status:</strong> Seeking seed funding to accelerate development. Contact us if interested in supporting transparent AI detection.</p>
+        </div>
+
+        <div style="margin-top: 64px; padding: 32px; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center;">
+            <h3 style="margin-bottom: 16px;">Have Questions?</h3>
+            <p style="color: #64748b; margin-bottom: 24px;">We're committed to transparency. If anything is unclear, please reach out.</p>
+            <div style="display: flex; gap: 16px; justify-content: center;">
+                <a href="https://github.com/quip-ai/quip" style="color: #667eea; text-decoration: none; font-weight: 600;">GitHub →</a>
+                <a href="mailto:hello@qwip.io" style="color: #667eea; text-decoration: none; font-weight: 600;">Email Us →</a>
+                <a href="#discord" style="color: #667eea; text-decoration: none; font-weight: 600;">Discord →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 Qwip. Made with transparency and ethics in mind.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

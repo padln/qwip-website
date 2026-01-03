@@ -901,8 +901,160 @@ body {
         color: white;
         border-color: #007bff;
     }
-    
+
     .feature-card {
         border-color: #0f0f0f;
+    }
+}
+
+/* Beta Signup Section */
+.beta-signup {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.beta-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.beta-header .section-title {
+    color: white;
+    margin-bottom: 16px;
+}
+
+.beta-header .section-description {
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 18px;
+}
+
+.beta-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+}
+
+.beta-option {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.beta-option:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.beta-option.highlighted {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.option-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ffd93d 0%, #f6c23e 100%);
+    color: #1a1a1a;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.option-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.option-icon i {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.option-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+}
+
+.option-description {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.beta-option .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.beta-privacy-note {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.beta-privacy-note i {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.beta-privacy-note a {
+    color: white;
+    text-decoration: underline;
+}
+
+.beta-privacy-note a:hover {
+    opacity: 0.8;
+}
+
+/* Responsive adjustments for beta section */
+@media (max-width: 768px) {
+    .beta-options {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .beta-option {
+        padding: 32px 24px;
+    }
+
+    .beta-header .section-description {
+        font-size: 16px;
+    }
+
+    .beta-privacy-note {
+        flex-direction: column;
+        text-align: center;
     }
 }
